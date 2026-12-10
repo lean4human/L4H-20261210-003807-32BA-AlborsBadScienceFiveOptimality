@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003807-32BA-AlborsBadScienceFiveOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real five-by-five matrix with unit Euclidean row lengths, define the bad science functional\n\n$$\\beta(A)=\\frac{1}{32}\\sum_{x\\in\\{-1,1\\}^5}\\|Ax\\|_\\infty,$$\n\nwhere the sum ranges over the 32 sign vectors. Albors et al. ask whether the following candidate is optimal.\n\n$$\nA_* = \\frac{1}{2\\sqrt{3}}\\begin{pmatrix}\n2 & 2 & 0 & 0 & 2 \\\\\n-2 & 2 & 0 & 2 & 0 \\\\\n-2 & 0 & 0 & -2 & 2 \\\\\n0 & -\\sqrt{3} & \\sqrt{3} & \\sqrt{3} & \\sqrt{3} \\\\\n0 & \\sqrt{3} & \\sqrt{3} & -\\sqrt{3} & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nThe candidate has unit rows and its value is $\\beta(A_*)=(2+3\\sqrt{3})/4$. Prove that for every real five-by-five matrix $A$ with unit Euclidean row lengths,\n\n$$\\beta(A)\\le\\beta(A_*).$$",
+          "title": "Optimality of the five-dimensional bad science matrix of Albors et al.",
+          "value": "The optimality question asks whether the exact maximum in dimension five equals $(2+3\\sqrt{3})/4$. It advances the low-dimensional determination of the bad science functional beyond the cases of dimensions at most four established in the paper."
+        },
+        "zh": {
+          "statement": "对于每行欧氏长度为一的五阶实矩阵，定义坏科学矩阵泛函\n\n$$\\beta(A)=\\frac{1}{32}\\sum_{x\\in\\{-1,1\\}^5}\\|Ax\\|_\\infty,$$\n\n其中求和遍历全部 32 个符号向量。Albors 等人询问下面的候选矩阵是否最优。\n\n$$\nA_* = \\frac{1}{2\\sqrt{3}}\\begin{pmatrix}\n2 & 2 & 0 & 0 & 2 \\\\\n-2 & 2 & 0 & 2 & 0 \\\\\n-2 & 0 & 0 & -2 & 2 \\\\\n0 & -\\sqrt{3} & \\sqrt{3} & \\sqrt{3} & \\sqrt{3} \\\\\n0 & \\sqrt{3} & \\sqrt{3} & -\\sqrt{3} & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\n该候选矩阵的每行欧氏长度均为一，且 $\\beta(A_*)=(2+3\\sqrt{3})/4$。证明对于任意每行欧氏长度为一的五阶实矩阵 $A$，都有\n\n$$\\beta(A)\\le\\beta(A_*).$$",
+          "title": "Albors 等人的五维坏科学矩阵最优性问题",
+          "value": "该问题要求确定五维时坏科学矩阵泛函的最大值是否恰为 $(2+3\\sqrt{3})/4$，从而把原论文在至多四维时的精确极值结果推进到五维。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Albors",
+          "Hisham Bhatti",
+          "Lukshya Ganjoo",
+          "Raymond Guo",
+          "Dmitriy Kunisky",
+          "Rohan Mukherjee",
+          "Alicia Stepin",
+          "Tony Zeng"
+        ],
+        "locator": "§1.4 (Extremizers), p. 3, the displayed five-by-five matrix and “We do not know whether this matrix is indeed optimal.” The functional and row normalization are defined in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Albors et al. cite Steinerberger [4] for the candidate matrix and explicitly leave its optimality open in §1.4. The candidate attains the displayed value by the calculation in that section. The pinned TrureTuring development proves that every real five-by-five matrix with unit Euclidean rows has functional value at most that of the candidate.",
+        "revision": "8004de939b91db502ec0ce2295e96de1786dfeb3",
+        "sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992"
+      },
+      "state": "preparing",
+      "target_digest": "1b1991b39eb2bbbe775ef5b06e33d169e6979c0534086db7e822d0dc6a5dcbbe"
+    }
+  }
 }
