@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real five-by-five matrix with unit Euclidean row lengths, define the bad science functional\n\n$$\\beta(A)=\\frac{1}{32}\\sum_{x\\in\\{-1,1\\}^5}\\|Ax\\|_\\infty,$$\n\nwhere the sum ranges over the 32 sign vectors. Albors et al. ask whether the following candidate is optimal.",
+      "id": "functional",
+      "lean_fragment": "noncomputable def AlborsBadScienceFive.beta {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ * ∑ x : Fin n → Bool, ‖A *ᵥ (fun j => if x j then 1 else -1)‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_* = \\frac{1}{2\\sqrt{3}}\\begin{pmatrix}\n2 & 2 & 0 & 0 & 2 \\\\\n-2 & 2 & 0 & 2 & 0 \\\\\n-2 & 0 & 0 & -2 & 2 \\\\\n0 & -\\sqrt{3} & \\sqrt{3} & \\sqrt{3} & \\sqrt{3} \\\\\n0 & \\sqrt{3} & \\sqrt{3} & -\\sqrt{3} & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nThe candidate has unit rows and its value is $\\beta(A_*)=(2+3\\sqrt{3})/4$. Prove that for every real five-by-five matrix $A$ with unit Euclidean row lengths,",
+      "id": "candidate",
+      "lean_fragment": "noncomputable def AlborsBadScienceFive.Astar : Matrix (Fin 5) (Fin 5) ℝ :=\n  (1 / (2 * Real.sqrt 3)) • !![2, 2, 0, 0, 2;\n    -2, 2, 0, 2, 0;\n    -2, 0, 0, -2, 2;\n    0, -Real.sqrt 3, Real.sqrt 3, Real.sqrt 3, Real.sqrt 3;\n    0, Real.sqrt 3, Real.sqrt 3, -Real.sqrt 3, -Real.sqrt 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible matrix is any $A\\in\\mathbb{R}^{5\\times5}$ with $\\sum_{j=1}^5 A_{ij}^2=1$ for every $i\\in\\{1,\\ldots,5\\}$. The sign vectors are counted uniformly. For $y\\in\\mathbb{R}^5$, $\\|y\\|_\\infty=\\max_{1\\le i\\le 5}|y_i|$.",
+      "id": "hypotheses",
+      "lean_fragment": "def AlborsBadScienceFive.UnitRows {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i, ∑ j, A i j ^ 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The candidate has unit rows and its value is $\\beta(A_*)=(2+3\\sqrt{3})/4$. Prove that for every real five-by-five matrix $A$ with unit Euclidean row lengths,\n\n$$\\beta(A)\\le\\beta(A_*).$$",
+      "id": "conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 5) (Fin 5) ℝ,\n    AlborsBadScienceFive.UnitRows A →\n      AlborsBadScienceFive.beta A ≤ AlborsBadScienceFive.beta AlborsBadScienceFive.Astar",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8004de939b91db502ec0ce2295e96de1786dfeb3",
+  "reading": {
+    "en": {
+      "contribution": "The formal target isolates the five-dimensional comparison requested by the paper and fixes the candidate matrix, the uniform 32-point sign average, the row-normalization hypothesis, and the universal upper-bound direction.",
+      "credit": "Alex Albors, Hisham Bhatti, Lukshya Ganjoo, Raymond Guo, Dmitriy Kunisky, Rohan Mukherjee, Alicia Stepin, and Tony Zeng record the question in §1.4 and cite Stefan Steinerberger [4] for the candidate. TrureTuring supplies the fixed Lean proof.",
+      "motivation": "The paper studies the average infinity norm of a random sign-vector image for real matrices with unit Euclidean rows. Its five-dimensional displayed matrix is reported as the best known example, while the authors explicitly leave its optimality open.",
+      "statement": "For a real five-by-five matrix with unit Euclidean row lengths, define the bad science functional\n\n$$\\beta(A)=\\frac{1}{32}\\sum_{x\\in\\{-1,1\\}^5}\\|Ax\\|_\\infty,$$\n\nwhere the sum ranges over the 32 sign vectors. Albors et al. ask whether the following candidate is optimal.\n\n$$\nA_* = \\frac{1}{2\\sqrt{3}}\\begin{pmatrix}\n2 & 2 & 0 & 0 & 2 \\\\\n-2 & 2 & 0 & 2 & 0 \\\\\n-2 & 0 & 0 & -2 & 2 \\\\\n0 & -\\sqrt{3} & \\sqrt{3} & \\sqrt{3} & \\sqrt{3} \\\\\n0 & \\sqrt{3} & \\sqrt{3} & -\\sqrt{3} & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\nThe candidate has unit rows and its value is $\\beta(A_*)=(2+3\\sqrt{3})/4$. Prove that for every real five-by-five matrix $A$ with unit Euclidean row lengths,\n\n$$\\beta(A)\\le\\beta(A_*).$$",
+      "title": "Optimality of the five-dimensional bad science matrix of Albors et al."
+    },
+    "zh": {
+      "contribution": "形式化目标保留论文所问的五维比较，固定候选矩阵的每个矩阵项、32 个符号向量的均匀平均、每行归一化假设及对所有允许矩阵的上界方向。",
+      "credit": "Alex Albors、Hisham Bhatti、Lukshya Ganjoo、Raymond Guo、Dmitriy Kunisky、Rohan Mukherjee、Alicia Stepin 和 Tony Zeng 在 §1.4 记载该问题，并将候选矩阵引自 Stefan Steinerberger [4]。固定 Lean 证明由 TrureTuring 提供。",
+      "motivation": "论文研究每行欧氏长度为一的实矩阵在均匀符号向量下的无穷范数平均值。论文把五维显示矩阵列为最佳已知例子，并明确说明其最优性仍是开放问题。",
+      "statement": "对于每行欧氏长度为一的五阶实矩阵，定义坏科学矩阵泛函\n\n$$\\beta(A)=\\frac{1}{32}\\sum_{x\\in\\{-1,1\\}^5}\\|Ax\\|_\\infty,$$\n\n其中求和遍历全部 32 个符号向量。Albors 等人询问下面的候选矩阵是否最优。\n\n$$\nA_* = \\frac{1}{2\\sqrt{3}}\\begin{pmatrix}\n2 & 2 & 0 & 0 & 2 \\\\\n-2 & 2 & 0 & 2 & 0 \\\\\n-2 & 0 & 0 & -2 & 2 \\\\\n0 & -\\sqrt{3} & \\sqrt{3} & \\sqrt{3} & \\sqrt{3} \\\\\n0 & \\sqrt{3} & \\sqrt{3} & -\\sqrt{3} & -\\sqrt{3}\n\\end{pmatrix}.\n$$\n\n该候选矩阵的每行欧氏长度均为一，且 $\\beta(A_*)=(2+3\\sqrt{3})/4$。证明对于任意每行欧氏长度为一的五阶实矩阵 $A$，都有\n\n$$\\beta(A)\\le\\beta(A_*).$$",
+      "title": "Albors 等人的五维坏科学矩阵最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003807-32BA-AlborsBadScienceFiveOptimality",
+  "review_scope": {
+    "boundary_cases": "The sign cube is the entire set of 32 points. The row condition ranges over all five indices. The non-strict inequality allows ties.",
+    "correspondence": {
+      "conclusion": "The target universally quantifies every real 5 by 5 matrix satisfying UnitRows and concludes beta A ≤ beta Astar, preserving the source comparison direction and candidate side.",
+      "correspondence": "The four frozen definitions match beta, UnitRows, Astar, and claim at the fixed upstream revision after unfolding the corresponding names. The README records admissibility and the attained value as established facts. The target asks for the universal comparison.",
+      "definitions": "The frozen beta is 2^{-n} times the sum over all functions Fin n → Bool, and the frozen Astar has the exact scalar, 25 entries, and square-root signs displayed in Section 1.4.",
+      "hypotheses": "The Lean UnitRows predicate quantifies every Fin n row and requires the sum of squared real entries to equal one. At n=5 this is exactly the source row-normalization condition.",
+      "reviewer": "site-review-n_tx4A8oK9PtQCwmuOUNS6McscvsOKo2F0r87RNgMyA",
+      "scope": "The scope is the five-by-five square problem in §1.4, with its repeated discussion in §2.1 and §3.2. The comparison uses the fixed candidate and includes every real matrix with unit Euclidean rows.",
+      "source_statement": "The source asks whether the displayed five-dimensional matrix is optimal among real square matrices whose rows have Euclidean norm one, with beta the uniform sign-cube average of the infinity norm."
+    },
+    "dependencies": "The target uses Mathlib for real matrices, finite sums, and the sup norm on a finite product. The separate Solution.lean cites the upstream result from the complete revision stated in its first line.",
+    "domains": "Both the source and Lean use real square matrices, five rows and five columns for the target, real Euclidean row sums, Boolean sign encodings of ±1, and the function-space sup norm.",
+    "nonvacuity": "The displayed Astar is an explicit admissible matrix in the source and its 32 image norms give eight values 2 and twenty-four values √3, so the comparison has a concrete candidate and the right-hand side is defined.",
+    "preparer": "site-publication-8004de939b91db502ec0ce2295e96de1786dfeb3",
+    "reviewer": "site-review-n_tx4A8oK9PtQCwmuOUNS6McscvsOKo2F0r87RNgMyA",
+    "source_sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992",
+    "target_digest": "1b1991b39eb2bbbe775ef5b06e33d169e6979c0534086db7e822d0dc6a5dcbbe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Albors",
+      "Hisham Bhatti",
+      "Lukshya Ganjoo",
+      "Raymond Guo",
+      "Dmitriy Kunisky",
+      "Rohan Mukherjee",
+      "Alicia Stepin",
+      "Tony Zeng"
+    ],
+    "locator": "§1.4 (Extremizers), p. 3, the displayed five-by-five matrix and “We do not know whether this matrix is indeed optimal.” The functional and row normalization are defined in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Albors et al. cite Steinerberger [4] for the candidate matrix and explicitly leave its optimality open in §1.4. The candidate attains the displayed value by the calculation in that section. The pinned TrureTuring development proves that every real five-by-five matrix with unit Euclidean rows has functional value at most that of the candidate.",
+    "revision": "8004de939b91db502ec0ce2295e96de1786dfeb3",
+    "sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992"
+  },
+  "source_digest": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992",
+  "sources": {
+    "README.md": {
+      "sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- The average maximum absolute coordinate of the image of a uniform sign vector. -/\nnoncomputable def AlborsBadScienceFive.beta {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ * ∑ x : Fin n → Bool, ‖A *ᵥ (fun j => if x j then 1 else -1)‖\n\n/-- Each row has Euclidean length one. -/\ndef AlborsBadScienceFive.UnitRows {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i, ∑ j, A i j ^ 2 = 1\n\n/-- The five-dimensional candidate of Albors et al. -/\nnoncomputable def AlborsBadScienceFive.Astar : Matrix (Fin 5) (Fin 5) ℝ :=\n  (1 / (2 * Real.sqrt 3)) • !![2, 2, 0, 0, 2;\n    -2, 2, 0, 2, 0;\n    -2, 0, 0, -2, 2;\n    0, -Real.sqrt 3, Real.sqrt 3, Real.sqrt 3, Real.sqrt 3;\n    0, Real.sqrt 3, Real.sqrt 3, -Real.sqrt 3, -Real.sqrt 3]\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 5) (Fin 5) ℝ,\n    AlborsBadScienceFive.UnitRows A →\n      AlborsBadScienceFive.beta A ≤ AlborsBadScienceFive.beta AlborsBadScienceFive.Astar\n",
+    "state": "preparing",
+    "target_digest": "1b1991b39eb2bbbe775ef5b06e33d169e6979c0534086db7e822d0dc6a5dcbbe"
+  },
+  "target_id": "proposition"
+}
