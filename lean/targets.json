@@ -24,6 +24,30 @@
           "value": "该问题要求确定五维时坏科学矩阵泛函的最大值是否恰为 $(2+3\\sqrt{3})/4$，从而把原论文在至多四维时的精确极值结果推进到五维。"
         }
       },
+      "review": {
+        "boundary_cases": "The sign cube is the entire set of 32 points. The row condition ranges over all five indices. The non-strict inequality allows ties.",
+        "correspondence": {
+          "conclusion": "The target universally quantifies every real 5 by 5 matrix satisfying UnitRows and concludes beta A ≤ beta Astar, preserving the source comparison direction and candidate side.",
+          "correspondence": "The four frozen definitions match beta, UnitRows, Astar, and claim at the fixed upstream revision after unfolding the corresponding names. The README records admissibility and the attained value as established facts. The target asks for the universal comparison.",
+          "definitions": "The frozen beta is 2^{-n} times the sum over all functions Fin n → Bool, and the frozen Astar has the exact scalar, 25 entries, and square-root signs displayed in Section 1.4.",
+          "hypotheses": "The Lean UnitRows predicate quantifies every Fin n row and requires the sum of squared real entries to equal one. At n=5 this is exactly the source row-normalization condition.",
+          "reviewer": "site-review-n_tx4A8oK9PtQCwmuOUNS6McscvsOKo2F0r87RNgMyA",
+          "scope": "The scope is the five-by-five square problem in §1.4, with its repeated discussion in §2.1 and §3.2. The comparison uses the fixed candidate and includes every real matrix with unit Euclidean rows.",
+          "source_statement": "The source asks whether the displayed five-dimensional matrix is optimal among real square matrices whose rows have Euclidean norm one, with beta the uniform sign-cube average of the infinity norm."
+        },
+        "dependencies": "The target uses Mathlib for real matrices, finite sums, and the sup norm on a finite product. The separate Solution.lean cites the upstream result from the complete revision stated in its first line.",
+        "domains": "Both the source and Lean use real square matrices, five rows and five columns for the target, real Euclidean row sums, Boolean sign encodings of ±1, and the function-space sup norm.",
+        "evidence": {
+          "audit_sha256": "2445cf96e90cef4dd3fb1f4af6a41eea90357b278761ac62d87ca7c71bdf2e50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3f7bd1f8513d9e31f331c9e0b695fc3c004dd1193f73d081f0e0c9017944c87"
+        },
+        "nonvacuity": "The displayed Astar is an explicit admissible matrix in the source and its 32 image norms give eight values 2 and twenty-four values √3, so the comparison has a concrete candidate and the right-hand side is defined.",
+        "preparer": "site-publication-8004de939b91db502ec0ce2295e96de1786dfeb3",
+        "reviewer": "site-review-n_tx4A8oK9PtQCwmuOUNS6McscvsOKo2F0r87RNgMyA",
+        "source_sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992",
+        "target_digest": "1b1991b39eb2bbbe775ef5b06e33d169e6979c0534086db7e822d0dc6a5dcbbe"
+      },
       "source": {
         "authors": [
           "Alex Albors",
@@ -41,7 +65,7 @@
         "revision": "8004de939b91db502ec0ce2295e96de1786dfeb3",
         "sha256": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b1991b39eb2bbbe775ef5b06e33d169e6979c0534086db7e822d0dc6a5dcbbe"
     }
   }

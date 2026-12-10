@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All 32 sign choices are included, including antipodal pairs. The finite sum and inverse power are present in the frozen Lean expression.",
+      "clause": "functional",
+      "conclusion": "The same scalar beta function occurs on both sides of the target inequality, evaluated respectively at the arbitrary matrix and the fixed candidate.",
+      "definitions": "The displayed beta formula uses 1/32, the matrix-vector product, and the infinity norm. The Lean definition generalizes n and specializes definitionally to n=5.",
+      "dependencies": "The target imports Mathlib for Matrix, Finite sums, vector multiplication, and the real norm, while the proof citation uses the same beta declaration at the pinned revision.",
+      "hypotheses": "The functional takes any real square matrix of the indicated size. The row-normalization restriction enters the target through UnitRows.",
+      "nonvacuity": "The source records eight candidate images of sup norm 2 and twenty-four of sup norm √3, yielding the stated nonzero candidate value.",
+      "quantifiers": "The finite sum ranges over every Boolean function on Fin 5, giving 2^5 sign vectors, exactly the source cube average after identifying false and true with −1 and +1.",
+      "scope_and_credit": "Section 1 gives the functional and credits the bad science matrix problem to Steinerberger [4]. The pinned upstream beta uses the same sign-cube average.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros, negative integer entries, and both signs of √3 were checked in the matrix rows. The formula renderer reports no delimiter or KaTeX warning in either locale.",
+      "clause": "candidate",
+      "conclusion": "The candidate occupies the right side as beta Astar. Its value (2+3√3)/4 follows from the counts recorded in §1.4 and appears in the private upstream theorem Astar_beta.",
+      "definitions": "The scalar 1/(2√3), all 25 integer or signed √3 entries, and row order agree between the paper, both frozen language statements, and Lean Astar.",
+      "dependencies": "The frozen Astar agrees in its scalar and every matrix entry with the pinned definition at lines 120–125. The fixed proof uses the corresponding private calculation Astar_beta.",
+      "hypotheses": "The first three rows have three nonzero entries of magnitude one over square root three. The last two each have four nonzero entries of magnitude one half. This verifies the stated unit row lengths.",
+      "nonvacuity": "The displayed matrix supplies an admissible witness and attains the numerical value in the manuscript. The proof obligation is the upper bound for all admissible matrices.",
+      "quantifiers": "The candidate is a single explicit 5 by 5 real matrix. No existential or universal quantifier is hidden inside its displayed entries.",
+      "scope_and_credit": "The matrix and its candidate status originate in Section 1.4 and the cited Steinerberger construction. The formal proof credit belongs to the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each row index ranges over all five elements of Fin 5 and each inner sum ranges over its five column indices. The equation allows zero entries and repeated rows.",
+      "clause": "hypotheses",
+      "conclusion": "Under precisely that premise, the universal beta comparison is asserted. The implication direction is preserved from admissibility to the upper bound.",
+      "definitions": "UnitRows A is the sum over every column j of A i j squared equaling 1. This is the real Euclidean row norm condition, with no omitted coordinate.",
+      "dependencies": "The row predicate has the same quantified sum of real squares as the pinned upstream UnitRows declaration at lines 116–117.",
+      "hypotheses": "The single implication premise UnitRows A imposes the Euclidean row condition from §1. It allows every real matrix satisfying those five equations.",
+      "nonvacuity": "Astar itself has three rows with three entries of magnitude 1/√3 and two rows with four entries of magnitude 1/2, so the source class is inhabited.",
+      "quantifiers": "The source requires every row index i from 1 through 5 to satisfy the squared-length equation. Lean expresses this as ∀ i over Fin 5.",
+      "scope_and_credit": "This assumption is taken from the paper’s Section 1 normalization and is formalized by the target author. The cited result proves the resulting universal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal statement includes the candidate, degenerate coordinate patterns, and every admissible real matrix. Equality is permitted by the non-strict ≤ relation.",
+      "clause": "conclusion",
+      "conclusion": "The inequality beta A ≤ beta Astar has the source direction. The fixed result theorem has type claim and is applied directly by wishpool_solution.",
+      "definitions": "Both sides use the uniform sign-cube average. The candidate value stated in the README follows from the matching Astar definition and the counts in the paper.",
+      "dependencies": "The proof cites the pinned result of type claim. Its definitions unfold to the frozen target with the same matrix type, hypothesis, functional, and constant candidate.",
+      "hypotheses": "The comparison applies to every matrix in the real five-by-five domain whose row lengths all equal one. The matrix on the right is the explicit source candidate.",
+      "nonvacuity": "The candidate belongs to the comparison class and is included by the universal quantifier. The weak comparison therefore gives a maximum attained by the stated matrix.",
+      "quantifiers": "For every real matrix indexed by Fin 5 on both axes, Lean assumes UnitRows A and asserts the comparison. This agrees with the frozen original statement.",
+      "scope_and_credit": "The paper authors receive credit for posing the open question. The universal proof is attributed to the fixed TrureTuring result and is cited through the supplied Solution.lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3f7bd1f8513d9e31f331c9e0b695fc3c004dd1193f73d081f0e0c9017944c87",
+  "repository": "lean4human/L4H-20261210-003807-32BA-AlborsBadScienceFiveOptimality",
+  "reviewer_operation": "site-review-n_tx4A8oK9PtQCwmuOUNS6McscvsOKo2F0r87RNgMyA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 fixes the real matrix domain, unit Euclidean rows, uniform full sign cube, and infinity norm. Section 1.4 supplies the precise candidate, its attained value and the open optimality question. The frozen definitions and comparison cover all those ingredients. The candidate belongs to the admissible class, so the universal weak inequality asserts exactly the requested maximum. The decoded Chinese and English formulas agree with the frozen manuscript and the KaTeX replay.",
+  "source_digest": "418847adb688cc978368d902689363869f7922bd6cc61205eeb28063af4db992",
+  "target_id": "proposition"
+}
